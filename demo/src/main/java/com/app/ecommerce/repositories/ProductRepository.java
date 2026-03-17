@@ -1,0 +1,19 @@
+package com.app.ecommerce.repositories;
+
+import com.app.ecommerce.models.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    List<Product> findByActiveTrue();
+
+    @Query("SELECT P FROM products P WHERE P.active = true AND " +
+            "P.stockQuantity > 0 AND " +
+            "LOWER(P.name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
+    List<Product> searchProduct(@Param("keyword") String keyword);
+}
